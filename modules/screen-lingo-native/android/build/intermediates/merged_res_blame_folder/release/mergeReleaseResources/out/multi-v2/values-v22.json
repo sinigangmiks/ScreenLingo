@@ -1,0 +1,36 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/values-v22/values-v22.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Neian\\.gradle\\caches\\9.4.1\\transforms\\a9c4a5d5628cef5283b94c70460ede36\\transformed\\appcompat-1.6.1\\res\\values-v22\\values-v22.xml",
+                    "from": {
+                        "startLines": "2,3,4,9",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,130,217,487",
+                        "endLines": "2,3,8,13",
+                        "endColumns": "74,86,12,12",
+                        "endOffsets": "125,212,482,764"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "com.screenlingo.app.nativemodule.screen-lingo-native-mergeReleaseResources-19:/values-v22/values-v22.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Neian\\.gradle\\caches\\9.4.1\\transforms\\a9c4a5d5628cef5283b94c70460ede36\\transformed\\appcompat-1.6.1\\res\\values-v22\\values-v22.xml",
+                    "from": {
+                        "startLines": "2,3,4,9",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,130,217,487",
+                        "endLines": "2,3,8,13",
+                        "endColumns": "74,86,12,12",
+                        "endOffsets": "125,212,482,764"
+                    }
+                }
+            ]
+        }
+    ]
+}

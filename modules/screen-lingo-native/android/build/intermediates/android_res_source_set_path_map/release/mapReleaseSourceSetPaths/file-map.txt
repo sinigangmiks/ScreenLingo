@@ -1,0 +1,9 @@
+com.screenlingo.app.nativemodule.screen-lingo-native-pngs-0 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\build\generated\res\pngs\release
+com.screenlingo.app.nativemodule.screen-lingo-native-updated_navigation_xml-1 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\build\generated\updated_navigation_xml\release
+com.screenlingo.app.nativemodule.screen-lingo-native-mergeReleaseResources-2 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.screenlingo.app.nativemodule.screen-lingo-native-mergeReleaseResources-3 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.screenlingo.app.nativemodule.screen-lingo-native-release-4 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\build\intermediates\merged_res\release\mergeReleaseResources
+com.screenlingo.app.nativemodule.screen-lingo-native-release-5 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\build\intermediates\packaged_res\release\packageReleaseResources
+com.screenlingo.app.nativemodule.screen-lingo-native-main-6 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\src\main\res
+com.screenlingo.app.nativemodule.screen-lingo-native-release-7 C:\Users\Neian\Downloads\MyApps\modules\screen-lingo-native\android\src\release\res
+gradleHome-0 C:\Users\Neian\.gradle

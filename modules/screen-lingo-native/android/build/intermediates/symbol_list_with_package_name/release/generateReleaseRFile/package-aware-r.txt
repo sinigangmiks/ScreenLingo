@@ -1,0 +1,4 @@
+com.screenlingo.app.nativemodule
+string screenlingo_accessibility_service_description
+string screenlingo_accessibility_service_label
+xml screenlingo_accessibility_service_config

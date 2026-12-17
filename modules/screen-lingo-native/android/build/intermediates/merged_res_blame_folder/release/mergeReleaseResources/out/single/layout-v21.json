@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/layout-v21/notification_template_custom_big.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-core-1.9.0-14:/layout-v21/notification_template_custom_big.xml"
+    },
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/layout-v21/notification_action_tombstone.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-core-1.9.0-14:/layout-v21/notification_action_tombstone.xml"
+    },
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/layout-v21/notification_action.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-core-1.9.0-14:/layout-v21/notification_action.xml"
+    },
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/layout-v21/notification_template_icon_group.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-core-1.9.0-14:/layout-v21/notification_template_icon_group.xml"
+    }
+]

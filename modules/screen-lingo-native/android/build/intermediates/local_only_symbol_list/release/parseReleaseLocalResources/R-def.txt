@@ -1,0 +1,5 @@
+R_DEF: Internal format may change without notice
+local
+string screenlingo_accessibility_service_description
+string screenlingo_accessibility_service_label
+xml screenlingo_accessibility_service_config

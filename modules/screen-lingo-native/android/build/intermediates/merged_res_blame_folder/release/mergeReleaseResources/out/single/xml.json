@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/xml/screenlingo_accessibility_service_config.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-main-22:/xml/screenlingo_accessibility_service_config.xml"
+    },
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/xml/rapid_response_client_defaults.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-translate-17.0.3-11:/xml/rapid_response_client_defaults.xml"
+    }
+]

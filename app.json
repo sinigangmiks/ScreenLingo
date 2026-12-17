@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "ScreenLingo",
+    "slug": "screenlingo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.screenlingo.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#6366F1",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "./plugins/withScreenLingoAndroid"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9f4ba72a-54d4-41d6-ab27-cc5e4e4d1f4e"
+      }
+    },
+    "owner": "agentx44",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/9f4ba72a-54d4-41d6-ab27-cc5e4e4d1f4e"
+    }
+  }
+}

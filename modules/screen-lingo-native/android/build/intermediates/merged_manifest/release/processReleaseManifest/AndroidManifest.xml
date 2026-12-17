@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.screenlingo.app.nativemodule" >
+
+    <uses-sdk android:minSdkVersion="30" />
+
+    <application>
+        <service
+            android:name="com.screenlingo.app.service.ScreenLingoAccessibilityService"
+            android:exported="false"
+            android:label="@string/screenlingo_accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/screenlingo_accessibility_service_config" />
+        </service>
+    </application>
+
+</manifest>

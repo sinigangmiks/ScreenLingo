@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/layout-watch-v20/abc_alert_dialog_button_bar_material.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-appcompat-1.6.1-8:/layout-watch-v20/abc_alert_dialog_button_bar_material.xml"
+    },
+    {
+        "merged": "com.screenlingo.app.nativemodule.screen-lingo-native-release-21:/layout-watch-v20/abc_alert_dialog_title_material.xml",
+        "source": "com.screenlingo.app.nativemodule.screen-lingo-native-appcompat-1.6.1-8:/layout-watch-v20/abc_alert_dialog_title_material.xml"
+    }
+]
