@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScreenLingo</string>
+    <string name="accessibility_service_label">ScreenLingo Live Translator</string>
+    <string name="accessibility_service_description">Reads on-screen text and draws offline translated text overlays directly over the original text while letting you use your phone normally.</string>
+</resources>

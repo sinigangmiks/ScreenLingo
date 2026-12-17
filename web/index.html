@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenLingo — Offline Live Screen Translator for Android</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232d45;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182038 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .steps {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .steps h2 { font-size: 1.25rem; margin-bottom: 14px; }
+    .steps ol { padding-left: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 8px; }
+    .steps strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">100% Offline • Native Kotlin • Android 11+</span>
+    <h1>ScreenLingo</h1>
+    <p class="subtitle">
+      Translate text on your screen in real time while reading. ScreenLingo replaces original text in-place with offline translations while letting you scroll, tap, and use your phone normally.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/sinigangmiks/ScreenLingo/actions" target="_blank" rel="noopener">
+        Download Latest APK (GitHub Actions)
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/sinigangmiks/ScreenLingo" target="_blank" rel="noopener">
+        View Source on GitHub
+      </a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>In-Place Text Replacement</h3>
+        <p>Samples the background color of each detected text block and draws fitted translated text right over the original text.</p>
+      </div>
+      <div class="card">
+        <h3>Use Your Phone Normally</h3>
+        <p>Touch-passthrough overlay (`FLAG_NOT_TOUCHABLE`) lets every tap, swipe, and scroll go straight to your underlying app.</p>
+      </div>
+      <div class="card">
+        <h3>Works 100% Offline</h3>
+        <p>Bundled ML Kit OCR (Latin, Japanese, Chinese, Korean, Devanagari) plus downloadable on-device translation models.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h2>Quick Setup</h2>
+      <ol>
+        <li>Install <strong>ScreenLingo.apk</strong> on your Android 11+ phone.</li>
+        <li>Open <strong>ScreenLingo</strong>, choose your <strong>From → To</strong> languages, and tap <strong>Download Offline Models</strong> once.</li>
+        <li>Tap <strong>Enable ScreenLingo</strong> to grant Accessibility Service permission.</li>
+        <li>Switch to any manga reader, browser, or app — use the floating pill to refresh, pause, or peek at the original text anytime.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>
