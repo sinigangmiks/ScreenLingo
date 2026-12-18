@@ -1,5 +1,6 @@
 package com.screenlingo.app.overlay
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -11,6 +12,8 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.util.TypedValue
 import android.view.View
+import android.view.animation.DecelerateInterpolator
+import com.screenlingo.app.data.AppPreferences
 import com.screenlingo.app.data.OverlayStyle
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -28,7 +31,12 @@ class TranslationOverlayView(context: Context) : View(context) {
     private var sourceHeight: Int = 0
     private var overlayStyle: OverlayStyle = OverlayStyle.ADAPTIVE
     private var opacity: Float = 0.96f
+    private var fontScale: Float = 1.0f
+    private var centerAlignText: Boolean = false
     private var statusMessage: String? = null
+
+    private var fadeAlpha: Float = 1f
+    private var fadeAnimator: ValueAnimator? = null
 
     private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -54,8 +62,8 @@ class TranslationOverlayView(context: Context) : View(context) {
     private val cornerRadius = dp(6f)
     private val boxPadH = dp(4f)
     private val boxPadV = dp(2f)
-    private val minTextSize = sp(9.5f)
-    private val maxTextSize = sp(22f)
+    private val baseMinTextSize = sp(9.5f)
+    private val baseMaxTextSize = sp(22f)
 
     fun updateTranslations(
         newItems: List<TranslatedOverlayItem>,
@@ -66,10 +74,28 @@ class TranslationOverlayView(context: Context) : View(context) {
         sourceWidth = bitmapWidth
         sourceHeight = bitmapHeight
         statusMessage = null
-        invalidate()
+        fadeAnimator?.cancel()
+
+        if (newItems.isNotEmpty()) {
+            fadeAlpha = 0f
+            fadeAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = 160L
+                interpolator = DecelerateInterpolator()
+                addUpdateListener { anim ->
+                    fadeAlpha = anim.animatedValue as Float
+                    postInvalidateOnAnimation()
+                }
+                start()
+            }
+        } else {
+            fadeAlpha = 1f
+            invalidate()
+        }
     }
 
     fun clearOverlays() {
+        fadeAnimator?.cancel()
+        fadeAlpha = 1f
         if (items.isNotEmpty() || statusMessage != null) {
             items = emptyList()
             statusMessage = null
@@ -82,9 +108,16 @@ class TranslationOverlayView(context: Context) : View(context) {
         invalidate()
     }
 
-    fun applyStyle(style: OverlayStyle, newOpacity: Float) {
+    fun applyStyle(
+        style: OverlayStyle,
+        newOpacity: Float,
+        newFontScale: Float = fontScale,
+        newCenterAlign: Boolean = centerAlignText
+    ) {
         overlayStyle = style
         opacity = newOpacity.coerceIn(0.6f, 1.0f)
+        fontScale = newFontScale.coerceIn(AppPreferences.MIN_FONT_SCALE, AppPreferences.MAX_FONT_SCALE)
+        centerAlignText = newCenterAlign
         invalidate()
     }
 
@@ -121,7 +154,7 @@ class TranslationOverlayView(context: Context) : View(context) {
         val fittedLayout = fitTextLayout(
             text = item.translatedText,
             maxWidth = innerWidth,
-            targetHeight = boxHeight - boxPadV * 2
+            targetHeight = (boxHeight - boxPadV * 2) * max(1f, fontScale)
         )
 
         val actualHeight = max(boxHeight, fittedLayout.height + boxPadV * 2)
@@ -132,7 +165,8 @@ class TranslationOverlayView(context: Context) : View(context) {
             (top + actualHeight).coerceAtMost(height.toFloat())
         )
 
-        val alpha = (opacity * 255).roundToInt().coerceIn(120, 255)
+        val baseAlpha = (opacity * 255).roundToInt().coerceIn(120, 255)
+        val alpha = (baseAlpha * fadeAlpha).roundToInt().coerceIn(0, 255)
         val (fillColor, fgColor) = when (overlayStyle) {
             OverlayStyle.ADAPTIVE -> Pair(item.backgroundColor, item.textColor)
             OverlayStyle.HIGH_CONTRAST -> Pair(Color.rgb(17, 24, 39), Color.rgb(249, 250, 251))
@@ -147,16 +181,20 @@ class TranslationOverlayView(context: Context) : View(context) {
         canvas.drawRoundRect(rect, cornerRadius, cornerRadius, bgPaint)
 
         borderPaint.color = Color.argb(
-            60,
+            (60 * fadeAlpha).roundToInt().coerceIn(0, 255),
             Color.red(fgColor),
             Color.green(fgColor),
             Color.blue(fgColor)
         )
         canvas.drawRoundRect(rect, cornerRadius, cornerRadius, borderPaint)
 
-        textPaint.color = fgColor
-        // Re-apply fitted text size on textPaint before drawing
-        textPaint.textSize = fittedLayout.paint.textSize
+        val textAlpha = (255 * fadeAlpha).roundToInt().coerceIn(0, 255)
+        fittedLayout.paint.color = Color.argb(
+            textAlpha,
+            Color.red(fgColor),
+            Color.green(fgColor),
+            Color.blue(fgColor)
+        )
 
         canvas.save()
         val textY = rect.top + max(boxPadV, (rect.height() - fittedLayout.height) / 2f)
@@ -170,8 +208,8 @@ class TranslationOverlayView(context: Context) : View(context) {
         maxWidth: Int,
         targetHeight: Float
     ): StaticLayout {
-        var low = minTextSize
-        var high = maxTextSize
+        var low = baseMinTextSize * fontScale
+        var high = baseMaxTextSize * fontScale
         var bestLayout = buildLayout(text, maxWidth, low)
 
         while (high - low > 0.75f) {
@@ -191,8 +229,13 @@ class TranslationOverlayView(context: Context) : View(context) {
         val paint = TextPaint(textPaint).apply {
             textSize = sizePx
         }
+        val alignment = if (centerAlignText) {
+            Layout.Alignment.ALIGN_CENTER
+        } else {
+            Layout.Alignment.ALIGN_NORMAL
+        }
         return StaticLayout.Builder.obtain(text, 0, text.length, paint, maxWidth)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setAlignment(alignment)
             .setLineSpacing(0f, 1.05f)
             .setIncludePad(false)
             .build()
@@ -200,7 +243,6 @@ class TranslationOverlayView(context: Context) : View(context) {
 
     private fun drawStatusBanner(canvas: Canvas, msg: String) {
         val padH = dp(16f)
-        val padV = dp(10f)
         val textW = bannerTextPaint.measureText(msg)
         val boxW = (textW + padH * 2).coerceAtMost(width - dp(32f))
         val left = (width - boxW) / 2f
@@ -210,6 +252,12 @@ class TranslationOverlayView(context: Context) : View(context) {
         val textX = left + (boxW - textW) / 2f
         val textY = top + (rect.height() - bannerTextPaint.descent() - bannerTextPaint.ascent()) / 2f
         canvas.drawText(msg, textX, textY, bannerTextPaint)
+    }
+
+    override fun onDetachedFromWindow() {
+        fadeAnimator?.cancel()
+        fadeAnimator = null
+        super.onDetachedFromWindow()
     }
 
     private fun dp(value: Float): Float =

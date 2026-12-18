@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "backgroundColor": "#090D16",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
@@ -23,7 +24,8 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "./plugins/withScreenLingoAndroid"
+      "./plugins/withScreenLingoAndroid",
+      "expo-localization"
     ],
     "extra": {
       "eas": {

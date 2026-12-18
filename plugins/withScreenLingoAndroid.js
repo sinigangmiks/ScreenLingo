@@ -1,10 +1,16 @@
-const { withGradleProperties } = require('@expo/config-plugins');
+const {
+  AndroidConfig,
+  withAndroidManifest,
+  withGradleProperties,
+} = require('@expo/config-plugins');
 
 /**
- * Ensures Android minSdkVersion >= 30 so AccessibilityService.takeScreenshot() is available.
+ * Configures Android for ScreenLingo:
+ * - Ensures minSdkVersion >= 30 so AccessibilityService.takeScreenshot() is available.
+ * - Enables largeHeap and hardwareAccelerated on <application> for smooth OCR bitmaps and overlays.
  */
 module.exports = function withScreenLingoAndroid(config) {
-  return withGradleProperties(config, (config) => {
+  config = withGradleProperties(config, (config) => {
     const existing = config.modResults.find(
       (item) => item.type === 'property' && item.key === 'android.minSdkVersion'
     );
@@ -19,4 +25,13 @@ module.exports = function withScreenLingoAndroid(config) {
     }
     return config;
   });
+
+  config = withAndroidManifest(config, (config) => {
+    const mainApplication = AndroidConfig.Manifest.getMainApplicationOrThrow(config.modResults);
+    mainApplication.$['android:largeHeap'] = 'true';
+    mainApplication.$['android:hardwareAccelerated'] = 'true';
+    return config;
+  });
+
+  return config;
 };
